@@ -27,13 +27,13 @@ Validation loss versus estimated downstream autoregressive training compute. Und
 | [ProteinLatentLanguage](ProteinLatentLanguage/) | The PLL tokenizer. Train the contextual codebook, train its transformer residue decoder, encode sequences, and decode PLL tokens to amino acids. | [Tokenizer guide](ProteinLatentLanguage/README.md) |
 | [ProteinLanguageModel](ProteinLanguageModel/) | Autoregressive next-token training for amino acid PLM, PLLM, and SLLM. Includes length-conditioned continuation, E1-conditioned sequence-to-structure training, and inference. | [Language-model guide](ProteinLanguageModel/README.md) |
 
-SLL tokenizer training and its GCP-VQVAE implementation are maintained separately in [vq_encoder_decoder](https://github.com/mahdip72/vq_encoder_decoder). Structure tokens and coordinates require the tokenizer checkpoint that was used to create the training targets. The SLL tokenizer comparison and the larger E1-conditioned generation experiments are separate experiments.
+The SLL tokenizer (GCP-VQVAE 2 Lite) is available from the [official GCP-VQVAE repository](https://github.com/mahdip72/vq_encoder_decoder#pretrained-models).
 
 ## Getting started
 
 Use Python 3.10 or later in a Linux environment with a CUDA-enabled PyTorch installation. Create a separate environment for each folder, then follow its guide. Run training and inference commands from inside that folder because the original projects use local `models`, `utils`, and `data` imports.
 
-The release contains source code and saved training configurations. Datasets and trained checkpoints are not bundled, and public download URLs are not yet available. Point the configurations at your datasets and checkpoint directories before running them.
+The release contains source code and saved training configurations. Datasets and trained checkpoints are not bundled. Point the configurations at your datasets and checkpoint directories before running them.
 
 Saved configurations retain the recorded training parameters, including model sizes, batch sizes, optimization, and modality settings. Paths have been made portable. New training runs receive new timestamps, so continuation `resume_path` values must point to the checkpoints you actually produced.
 
